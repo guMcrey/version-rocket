@@ -14,13 +14,17 @@ jobs:
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
       - uses: actions/checkout@v3
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          cache: 'npm'
 
       - name: Run a multi-line script
         run: |
           npm ci
+          npm audit
           npm run build
           npm run test:coverage
-          # npm run codecov
 
       - name: Upload coverage to Codecov
         uses: codecov/codecov-action@v4

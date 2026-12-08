@@ -651,6 +651,12 @@ sh "export messageJSON='{\"title\": \"This is a title\"}'"
 
 ## Test
 
+Use Node.js 24 LTS to install development dependencies and run the test suite.
+Coverage uploads are handled by the Codecov GitHub Action in CI.
+The `glob` and `test-exclude` / `minimatch` overrides keep the test and coverage
+dependencies on patched versions until their declared dependency ranges include them.
+CI runs `npm audit` for both production and development dependencies.
+
 ```shell
 npm run test
 ```
