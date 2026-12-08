@@ -643,6 +643,12 @@ sh "export messageJSON='{\"title\": \"This is a title\"}'"
 
 ## 测试
 
+请使用 Node.js 24 LTS 安装开发依赖并运行测试。
+覆盖率报告由 CI 中的 Codecov GitHub Action 上传。
+在测试和覆盖率工具的依赖范围包含修复版本之前，通过 `glob` 和
+`test-exclude` / `minimatch` overrides 统一使用已修复的版本。
+CI 通过 `npm audit` 检查生产依赖和开发依赖。
+
 ```shell
 npm run test
 ```
